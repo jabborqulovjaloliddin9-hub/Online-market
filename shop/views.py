@@ -14,7 +14,7 @@ def register_view(request):
 
         if password != confirm:
             messages.error(request, "Parollar mos emas")
-            return render(request, 'register.html')  # Redirect emas, Render!
+            return render(request, 'register.html')
 
         if User.objects.filter(username=username).exists():
             messages.error(request, "Ushbu username band")
@@ -28,7 +28,6 @@ def register_view(request):
 
 
 def login_view(request):
-    # Agar foydalanuvchi allaqachon kirgan bo'lsa, uni mahsulotlarga yuboramiz
     if request.user.is_authenticated:
         return redirect('product_list')
 
@@ -42,7 +41,6 @@ def login_view(request):
             return redirect('product_list')
         else:
             messages.error(request, "Login yoki parol noto'g'ri")
-            # Bu yerda redirect qilmang, shunchaki xato bilan sahifani qaytaring
             return render(request, 'login.html')
 
     return render(request, 'login.html')
@@ -53,8 +51,6 @@ def logout_view(request):
     return redirect('login')
 
 
-# Tekshirish uchun vaqtincha @login_required ni olib turing
-# Agar sahifa ochilsa, keyin qayta qo'shasiz
 def product_list(request):
     products = Product.objects.all()
     return render(request, 'product_list.html', {'products': products})
@@ -62,4 +58,4 @@ def product_list(request):
 
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
-    return render(request, 'product_detail.html', {'product': product})
+    return render(request, 'product_detail.html', {'product': product})
