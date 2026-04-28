@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Katalog</h1>
+    {% if products %}
+        {% for product in products %}
+            <div class="product-card">
+                <h3>{{ product.name }}</h3>
+                <p><b>Kategoriya:</b> {{ product.category.name }}</p>
+                <p><b>Narxi:</b> {{ product.price }} $</p>
+                <p><b>Holati:</b> {% if product.is_available %} ✅ Sotuvda bor {% else %} ❌ Tugagan {% endif %}</p>
+                <a href="{% url 'product_detail' product.id %}" class="btn">Batafsil ma'lumot</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Hozircha mahsulotlar mavjud emas.</p>
+    {% endif %}
+{% endblock %}

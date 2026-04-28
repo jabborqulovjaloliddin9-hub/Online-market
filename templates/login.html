@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Kirish</h2>
+    
+    {% if messages %}
+        <ul style="color: red; padding-left: 0; list-style: none;">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" style="background: #f9f9f9; padding: 20px; border-radius: 8px; max-width: 300px;">
+        {% csrf_token %}
+        <p>
+            <label for="username">Username:</label><br>
+            <input type="text" name="username" id="username" required>
+        </p>
+        <p>
+            <label for="password">Password:</label><br>
+            <input type="password" name="password" id="password" required>
+        </p>
+        <button type="submit" class="btn">Tizimga kirish</button>
+    </form>
+    <p>Akauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="product-card" style="max-width: 600px; margin-top: 20px;">
+        <h2>{{ product.name }}</h2>
+        <p><b>Kategoriya:</b> {{ product.category.name }}</p>
+        <p><b>Narxi:</b> {{ product.price }} $</p>
+        <p><b>Holati:</b> {% if product.is_available %} ✅ Sotuvda bor {% else %} ❌ Tugagan {% endif %}</p>
+        <hr>
+        <h4>Tavsifi:</h4>
+        <p>{{ product.description }}</p>
+        <br>
+        <a href="{% url 'product_list' %}" class="btn" style="background: #007bff;">Orqaga qaytish</a>
+    </div>
+{% endblock %}
