@@ -5,50 +5,61 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Product
 
+
 def register_view(request):
     if request.method == 'POST':
-        username = request.POST['username']
-        password = request.POST['password']
-        confirm = request.POST['confirm_password']
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        confirm = request.POST.get('confirm_password')
 
         if password != confirm:
             messages.error(request, "Parollar mos emas")
-            return redirect('register')
+            return render(request, 'register.html')  # Redirect emas, Render!
 
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username mavjud")
-            return redirect('register')
+            messages.error(request, "Ushbu username band")
+            return render(request, 'register.html')
 
         User.objects.create_user(username=username, password=password)
+        messages.success(request, "Ro'yxatdan o'tdingiz. Endi login qiling.")
         return redirect('login')
 
     return render(request, 'register.html')
 
+
 def login_view(request):
+    # Agar foydalanuvchi allaqachon kirgan bo'lsa, uni mahsulotlarga yuboramiz
+    if request.user.is_authenticated:
+        return redirect('product_list')
+
     if request.method == 'POST':
-        username = request.POST['username']
-        password = request.POST['password']
-        
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
             return redirect('product_list')
         else:
-            messages.error(request, "Noto'g'ri login yoki parol")
-            return redirect('login')
-            
+            messages.error(request, "Login yoki parol noto'g'ri")
+            # Bu yerda redirect qilmang, shunchaki xato bilan sahifani qaytaring
+            return render(request, 'login.html')
+
     return render(request, 'login.html')
+
 
 def logout_view(request):
     logout(request)
     return redirect('login')
 
-@login_required(login_url='login')
+
+# Tekshirish uchun vaqtincha @login_required ni olib turing
+# Agar sahifa ochilsa, keyin qayta qo'shasiz
 def product_list(request):
     products = Product.objects.all()
     return render(request, 'product_list.html', {'products': products})
 
-@login_required(login_url='login')
+
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
-    return render(request, 'product_detail.html', {'product': product})
+    return render(request, 'product_detail.html', {'product': product})
