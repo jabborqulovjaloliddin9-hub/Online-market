@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Product
+from .cart import Cart
 
 
 def register_view(request):
@@ -50,12 +51,39 @@ def logout_view(request):
     logout(request)
     return redirect('login')
 
-
+@login_required
 def product_list(request):
     products = Product.objects.all()
-    return render(request, 'product_list.html', {'products': products})
+    # Savatchadagi mahsulotlar sonini o'tkazish
+    cart = Cart(request)
+    return render(request, 'product_list.html', {'products': products, 'cart': cart})
 
 
+@login_required
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
-    return render(request, 'product_detail.html', {'product': product})
+    cart = Cart(request)
+    return render(request, 'product_detail.html', {'product': product, 'cart': cart})
+
+
+@login_required
+def cart_add(request, product_id):
+    cart = Cart(request)
+    product = get_object_or_404(Product, id=product_id)
+    cart.add(product=product)
+    messages.success(request, f"{product.name} savatchaga qo'shildi")
+    return redirect('product_list')
+
+
+@login_required
+def cart_remove(request, product_id):
+    cart = Cart(request)
+    product = get_object_or_404(Product, id=product_id)
+    cart.remove(product)
+    return redirect('cart_detail')
+
+
+@login_required
+def cart_detail(request):
+    cart = Cart(request)
+    return render(request, 'cart_detail.html', {'cart': cart})
