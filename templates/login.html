@@ -1,26 +1,30 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h2>Kirish</h2>
-    
-    {% if messages %}
-        <ul style="color: red; padding-left: 0; list-style: none;">
-            {% for message in messages %}
-                <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+    <div class="glass form-container animate-fade">
+        <h2 style="text-align: center; font-weight: 700; margin-bottom: 2rem; font-size: 2rem;">Kirish</h2>
+        
+        {% if messages %}
+            <ul style="color: red; padding-left: 0; list-style: none;">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
 
-    <form method="post" style="background: #f9f9f9; padding: 20px; border-radius: 8px; max-width: 300px;">
-        {% csrf_token %}
-        <p>
-            <label for="username">Username:</label><br>
-            <input type="text" name="username" id="username" required>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label style="font-weight: 500;">Username</label>
+                <input type="text" name="username" placeholder="Foydalanuvchi nomi" required>
+            </div>
+            <div class="form-group">
+                <label style="font-weight: 500;">Parol</label>
+                <input type="password" name="password" placeholder="Parolingiz" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem; padding: 1rem;">Tizimga kirish</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            Hali ro'yxatdan o'tmadingizmi? <a href="{% url 'register' %}" style="color: var(--primary); font-weight: 600; text-decoration: none;">Ro'yxatdan o'tish</a>
         </p>
-        <p>
-            <label for="password">Password:</label><br>
-            <input type="password" name="password" id="password" required>
-        </p>
-        <button type="submit" class="btn">Tizimga kirish</button>
-    </form>
-    <p>Akauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+    </div>
 {% endblock %}

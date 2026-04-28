@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1 style="font-weight: 700; margin-bottom: 2rem;">Sizning savatchangiz</h1>
+
+    {% if cart %}
+        <div class="glass" style="padding: 2rem;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 2px solid var(--glass-border); color: var(--text-muted);">
+                        <th style="padding-bottom: 1rem;">Mahsulot</th>
+                        <th style="padding-bottom: 1rem;">Soni</th>
+                        <th style="padding-bottom: 1rem;">Narxi</th>
+                        <th style="padding-bottom: 1rem;">Jami</th>
+                        <th style="padding-bottom: 1rem;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                        {% with product=item.product %}
+                            <tr style="border-bottom: 1px solid var(--glass-border);">
+                                <td style="padding: 1.5rem 0;">
+                                    <div style="font-weight: 600;">{{ product.name }}</div>
+                                </td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.price }} $</td>
+                                <td style="font-weight: 700; color: var(--primary);">{{ item.total_price }} $</td>
+                                <td>
+                                    <a href="{% url 'cart_remove' product.id %}" style="color: var(--danger); text-decoration: none; font-size: 0.9rem;">O'chirish</a>
+                                </td>
+                            </tr>
+                        {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--glass-border); padding-top: 2rem;">
+                <div style="font-size: 1.25rem;">
+                    Umumiy summa: <span style="font-weight: 800; font-size: 2rem; color: var(--primary); margin-left: 1rem;">{{ cart.get_total_price }} $</span>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline">Xaridni davom ettirish</a>
+                    <a href="#" class="btn" onclick="alert('Tez orada buyurtma berish xizmati ishga tushadi!');">Buyurtma berish</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="glass" style="padding: 4rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">Savatchangiz bo'sh</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Sizda hali hech qanday mahsulot yo'q.</p>
+            <a href="{% url 'product_list' %}" class="btn">Mahsulotlarni ko'rish</a>
+        </div>
+    {% endif %}
+{% endblock %}

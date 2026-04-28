@@ -1,17 +1,31 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Katalog</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="font-weight: 700; font-size: 2.5rem;">Katalog</h1>
+        <p style="color: var(--text-muted);">Eng sara mahsulotlar faqat siz uchun</p>
+    </div>
+
     {% if products %}
-        {% for product in products %}
-            <div class="product-card">
-                <h3>{{ product.name }}</h3>
-                <p><b>Kategoriya:</b> {{ product.category.name }}</p>
-                <p><b>Narxi:</b> {{ product.price }} $</p>
-                <p><b>Holati:</b> {% if product.is_available %} ✅ Sotuvda bor {% else %} ❌ Tugagan {% endif %}</p>
-                <a href="{% url 'product_detail' product.id %}" class="btn">Batafsil ma'lumot</a>
-            </div>
-        {% endfor %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="glass product-card">
+                    <h3>{{ product.name }}</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; flex-grow: 1;">{{ product.category.name }} - {{ product.description|truncatechars:80 }}</p>
+                    <div class="price">{{ product.price }} $</div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-outline" style="flex: 1;">Batafsil</a>
+                        {% if product.is_available %}
+                            <a href="{% url 'cart_add' product.id %}" class="btn" style="flex: 1;">Savatchaga</a>
+                        {% else %}
+                            <span class="btn" style="background: var(--secondary); flex: 1; cursor: not-allowed;">Tugagan</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     {% else %}
-        <p>Hozircha mahsulotlar mavjud emas.</p>
+        <div class="glass" style="padding: 3rem; text-align: center;">
+            <p>Hozircha mahsulotlar mavjud emas.</p>
+        </div>
     {% endif %}
 {% endblock %}
